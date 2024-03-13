@@ -9,7 +9,6 @@ const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const {
   professionalUserUpdateService,
-  professionalIdService,
   professionalUserService,
   professionalCreateService,
 } = require("./professional");

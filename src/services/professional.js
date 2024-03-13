@@ -1,4 +1,3 @@
-const ProfessionalInfos = require("../models/professional");
 const ProfessionalInfo = require("../models/professional");
 const Users = require("../models/users");
 const { Op } = require("sequelize");
