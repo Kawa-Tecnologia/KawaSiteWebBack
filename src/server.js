@@ -13,9 +13,10 @@ const io = socketIo(server);
 const PORT = process.env.PORT || 3001;
 
 app.use(helmet());
-app.use(cors());
 app.use(express.json());
-
+app.use(cors({
+    origin: 'https://kawa-site-web-ten.vercel.app/' 
+  }));
 const routes = require('./routes');
 const verifyToken = require('./middlewares/auth');
 
