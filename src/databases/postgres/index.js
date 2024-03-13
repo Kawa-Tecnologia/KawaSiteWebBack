@@ -1,8 +1,5 @@
 const { Sequelize } = require('sequelize');
-const pg = require('pg'); // Importe o pacote pg
 
-// Configure o cliente do PostgreSQL para usar UUIDs nativos (opcional)
-pg.defaults.parseInt8 = true;
 const sequelize = new Sequelize(process.env.NODE_ENV === "production" ? {
   dialect: 'postgres', 
   host: process.env.POSTGRES_HOST,

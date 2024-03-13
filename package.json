@@ -11,6 +11,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@vercel/postgres": "^0.7.2",
     "axios": "^1.6.7",
     "bcryptjs": "^2.4.3",
     "bufferutil": "^4.0.8",
