@@ -13,20 +13,10 @@ const io = socketIo(server);
 const PORT = process.env.PORT || 3001;
 
 app.use(helmet());
-app.use(express.json(), function (req, res, next) {
-    res.header("Allow", "OPTIONS, GET, POST");
-    res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-    res.header("Access-Control-Allow-Origin", "*");
-    res.setHeader("Access-Control-Allow-Origin", "*");
-    res.header(
-      "Access-Control-Allow-Headers",
-      "Access-Control-Allow-Origin, X-Requested-With, Content-Type, Accept, Authorization",
-    );
-    res.setHeader("Access-Control-Allow-Credentials", true);
-    next();
-  });
-app.use(cors({
-    origin: '*' 
+app.use(cors()); // Removido o uso manual dos cabeçalhos CORS
+
+  app.use(cors({
+    origin: 'https://kawa-site-web-ten.vercel.app'
   }));
 const routes = require('./routes');
 const verifyToken = require('./middlewares/auth');
