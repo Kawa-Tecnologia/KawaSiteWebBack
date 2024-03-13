@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avaliação de Serviço</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        p {
+            color: #555;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Avaliação de Serviço</h1>
+        <p>Olá,</p>
+        <p>O serviço solicitado foi concluído com sucesso. Por favor, tire um momento para avaliar a qualidade do
+            serviço prestado pelo prestador(a): {{userName}}, preenchendo o formulário de avaliação:</p>
+        <a href="http://localhost:3000/survey-devs?email={{email}}&providerName={{userName1}}&serviceId={{serviceId}}" class="button">Avaliar Serviço</a>
+        <p>Se você tiver alguma dúvida ou preocupação, não hesite em nos contatar.</p>
+        <p>A pesquisa ficará disponivel em até 7 dias</p>
+        <p>Obrigado!</p>
+    </div>
+</body>
+
+</html>

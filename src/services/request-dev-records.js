@@ -1,0 +1,99 @@
+const RequestDev = require("../models/requests_devs");
+const RequestDevRecords = require("../models/requests_devs_records");
+const Users = require("../models/users");
+const sendMail = require("../services/specifics/mail");
+const path = require("path");
+const fs = require("fs");
+const requestDevsRecordsIdService = async (id) => {
+  return await RequestDevRecords.findOne({
+    where: {
+      id: id,
+    },
+  });
+};
+
+const requestDevsRecordsPerParamsService = async (query) => {
+  query.receive_user_id = parseInt(query.receive_user_id);
+  return await RequestDevRecords.findAll({
+    where: query,
+  });
+};
+
+const requestDevsRecordsCreateService = async (body) => {
+  const receiptBody = {
+    request_dev_id: body.request_dev_id,
+    receive_user_id: body.receive_user_id,
+    accomplished: false,
+    date: null,
+    active: true,
+    avaliation: 0,
+    request_comment: "",
+    status: body.status,
+  };
+  await RequestDevRecords.create(receiptBody);
+  return "ok";
+};
+
+const requestDevsRecordsUpdateService = async (id, bodyUpdate) => {
+  const idInteger = parseInt(id);
+  await RequestDevRecords.update(bodyUpdate, {
+    where: {
+      id: idInteger,
+    },
+    validate: true,
+  });
+
+  const requestDevRecords = await RequestDevRecords.findOne({
+    where: {
+      id: idInteger,
+    },
+    include: [
+      {
+        model: RequestDev,
+        required: true,
+      },
+    ],
+  });
+
+  const user = await Users.findOne({
+    where: {
+      id: requestDevRecords.receive_user_id,
+    },
+  });
+  if (requestDevRecords.status === "PAID") {
+    const subject = `[Kawa Solutions] Realização de Serviço Solicitado ID: ${id}`;
+    const filePath = path.join(
+      __dirname,
+      "../assets/templates/acomplished-service.html"
+    );
+
+    let html = fs.readFileSync(filePath, "utf8");
+    const userName = user.fullname;
+    html = html.replace("{{userName}}", userName);
+    html = html.replace("{{email}}", requestDevRecords.RequestDev.email);
+    html = html.replace("{{userName1}}", userName);
+    html = html.replace("{{serviceId}}", requestDevRecords.RequestDev.id);
+
+    await sendMail(requestDevRecords.RequestDev.email, subject, html);
+  }
+  return "ok";
+};
+
+const requestDevsRecordsDeleteService = async (id) => {
+  return await RequestDevRecords.update(
+    { active: false },
+    {
+      where: {
+        id: id,
+      },
+    }
+  );
+};
+
+module.exports = {
+  requestDevsRecordsIdService,
+  requestDevsRecordsCreateService,
+  requestDevsRecordsPerParamsService,
+  requestDevsRecordsUpdateService,
+  requestDevsRecordsDeleteService,
+};
