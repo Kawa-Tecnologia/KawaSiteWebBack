@@ -34,6 +34,7 @@
     "utf-8-validate": "^5.0.10"
   },
   "devDependencies": {
+    "prisma": "^5.11.0",
     "webpack": "^5.90.3",
     "webpack-cli": "^5.1.4"
   }
