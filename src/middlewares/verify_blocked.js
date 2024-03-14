@@ -1,4 +1,3 @@
-const redis = require("../databases/redis");
 const BlockedAccess = require("../models/blocked_access");
 const { Op } = require("sequelize");
 const Users = require("../models/users");

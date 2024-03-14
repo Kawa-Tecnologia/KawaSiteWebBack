@@ -24,10 +24,3 @@ services:
 
     ports:
       - "5432:5432"
-  redis:
-    image: redis:latest
-    restart: always
-    environment:
-      - REDIS_PASSWORD=123456
-    ports:
-      - "6379:6379"

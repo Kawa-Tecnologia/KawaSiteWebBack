@@ -26,7 +26,7 @@ app.use(express.json(), function (req, res, next) {
   next();
 });
   app.use(cors({
-    origin: 'https://kawa-site-web-ten.vercel.app'
+    origin: '*'
   }));
 const routes = require('./routes');
 const verifyToken = require('./middlewares/auth');
