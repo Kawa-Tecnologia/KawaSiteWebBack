@@ -4,6 +4,9 @@ const Users = require("../models/users");
 const sendMail = require("../services/specifics/mail");
 const path = require("path");
 const fs = require("fs");
+const Points = require("../models/points");
+const sequelize = require("../databases/postgres");
+const { User } = require("mercadopago");
 const requestDevsRecordsIdService = async (id) => {
   return await RequestDevRecords.findOne({
     where: {
@@ -20,17 +23,46 @@ const requestDevsRecordsPerParamsService = async (query) => {
 };
 
 const requestDevsRecordsCreateService = async (body) => {
-  const receiptBody = {
-    request_dev_id: body.request_dev_id,
-    receive_user_id: body.receive_user_id,
-    accomplished: false,
-    date: null,
-    active: true,
-    avaliation: 0,
-    request_comment: "",
-    status: body.status,
-  };
-  await RequestDevRecords.create(receiptBody);
+  const user = await Users.findOne({
+    where: {
+      id: body.receive_user_id,
+    },
+  });
+
+  if (user.points >= body.points_required) {
+    const receiptBody = {
+      request_dev_id: body.request_dev_id,
+      receive_user_id: body.receive_user_id,
+      accomplished: false,
+      date: null,
+      active: true,
+      avaliation: 0,
+      request_comment: "",
+      status: body.status,
+    };
+    const requestRecord = await RequestDevRecords.create(receiptBody);
+
+  
+    await Users.update(
+      { points: sequelize.literal(`points - ${body.points_required}`) },
+      {
+        where: {
+          id: body.receive_user_id,
+        },
+      }
+    );
+
+    await Points.create({
+      user_id: body.receive_user_id,
+      points_acquired: body.points_required,
+      amount_paid: body.points_required / 100,
+      status: "APPROVED",
+      type: "DEBIT",
+      process_id: requestRecord.id,
+    });
+  } else {
+    throw new Error("Pontos insuficientes");
+  }
   return "ok";
 };
 

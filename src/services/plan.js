@@ -10,6 +10,9 @@ const plansIdService = async (id) => {
 
 const plansService = async (query) => {
   //await createPreference("Plano Basico Mensal", 39.99, 1)
+  if (!query.recommendation) {
+    query.discounted_percentage = 0;
+  }
   return await Plans.findAll({
     where: query,
   });

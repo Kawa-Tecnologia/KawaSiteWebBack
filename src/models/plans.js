@@ -37,6 +37,37 @@ const Plans = sequelize.define(
     text: DataTypes.STRING,
     active: DataTypes.BOOLEAN,
     preference_id: DataTypes.STRING,
+    origin_preference_id: DataTypes.STRING,
+    discounted_percentage:  {
+      type: DataTypes.DOUBLE, 
+      allowNull: false,
+    },
+    recommendation: {
+      type: DataTypes.STRING,
+      validate: {
+        isIn: {
+          args: [
+            [
+              "REQUESTED",
+              "APPROVED",
+              "CANCELED",
+              "REFUNDED",
+              "PAID",
+              "RECEIVED",
+              "CONVERTED",
+            ],
+          ],
+          msg: `Status must be one of: "REQUESTED",
+        "APPROVED",
+        "CANCELED",
+        "REFUNDED",
+        "PAID",
+        "RECEIVED",
+        "CONVERTED"`,
+        },
+      },
+    },
+
   },
   {
     timestamps: true,

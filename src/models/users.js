@@ -4,6 +4,7 @@ const sequelize = require("../databases/postgres/index");
 
 const ProfessionalInfos = require("./professional");
 const Address = require("./addresses");
+const Review = require("./reviews");
 
 const Users = sequelize.define(
   "Users",
@@ -49,5 +50,4 @@ const Users = sequelize.define(
 );
 Users.hasOne(ProfessionalInfos, { foreignKey: "user_id" });
 Users.belongsTo(Address, { foreignKey: "addresses_id" });
-
 module.exports = Users;

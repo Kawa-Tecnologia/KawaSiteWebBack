@@ -1,6 +1,7 @@
 const { DataTypes } = require("sequelize");
 //const sequelize = require("../databases/mysql/index");
 const sequelize = require("../databases/postgres/index");
+const Users = require("./users");
 const Order = sequelize.define(
   "Orders",
   {
@@ -35,8 +36,10 @@ const Order = sequelize.define(
       },
     },
     points_required: DataTypes.INTEGER,
-    amount: DataTypes.DOUBLE
-    //nfe?
+    amount: DataTypes.DOUBLE,
+    nfeId: DataTypes.STRING,
+    nfeStatus: DataTypes.STRING,
+    nfeLink: DataTypes.STRING,
   },
   {
     timestamps: true,
@@ -44,5 +47,6 @@ const Order = sequelize.define(
     updatedAt: "updated_at",
   }
 );
+Order.belongsTo(Users, { foreignKey: "user_id" });
 
 module.exports = Order;

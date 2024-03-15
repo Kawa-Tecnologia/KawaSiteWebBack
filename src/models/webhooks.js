@@ -13,12 +13,10 @@ const Webhooks = sequelize.define(
       primaryKey: true,
       autoIncrement: true,
     },
-    gateway: DataTypes.STRING,
-    status: DataTypes.STRING,
-    payment_method_id: DataTypes.INTEGER,
-    description: DataTypes.STRING,
-    external_reference: DataTypes.STRING,
-    transaction_amount: DataTypes.DOUBLE,
+    jsonData:{
+      type: DataTypes.JSONB, 
+      allowNull: false,
+    },
   },
   {
     timestamps: true,

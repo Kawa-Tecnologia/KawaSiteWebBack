@@ -16,6 +16,7 @@ const { Op } = require("sequelize");
 const Address = require("../models/addresses");
 const Tag = require("../models/tags");
 const Recommendations = require("../models/recommendations");
+const Review = require("../models/reviews");
 const userIdService = async (id) => {
   const user = await User.findOne({
     where: {
@@ -91,30 +92,32 @@ const usersService = async (params) => {
   let query =
     type === "service"
       ? {
-          attributes: ["id", "fullname", "avaliation"],
+          attributes: ["id", "fullname", "avaliation", "bonus"],
           where: {
             active: true,
             plan_id: {
               [Op.in]: plansIdsService,
             },
           },
-          include: {
-            model: ProfessionalInfos,
-            required: true,
-            attributes: [
-              "job_title",
-              "skills",
-              "tag_id",
-              "cv_link",
-              "presentation",
-              "profile_linkedin",
-              "profile_github",
-              "tools",
-              "url",
-              "imageSrc",
-              "experience_years",
-            ],
-          },
+          include: [
+            {
+              model: ProfessionalInfos,
+              required: true,
+              attributes: [
+                "job_title",
+                "skills",
+                "tag_id",
+                "cv_link",
+                "presentation",
+                "profile_linkedin",
+                "profile_github",
+                "tools",
+                "url",
+                "imageSrc",
+                "experience_years",
+              ],
+            },
+          ],
           limit,
           offset,
           order: [
@@ -124,7 +127,7 @@ const usersService = async (params) => {
         }
       : type === "platform"
       ? {
-          attributes: ["fullname", "avaliation"],
+          attributes: ["fullname", "avaliation", "bonus"],
           where: {
             active: true,
           },
@@ -159,7 +162,7 @@ const usersService = async (params) => {
           ],
         }
       : {
-          attributes: ["fullname", "avaliation"],
+          attributes: ["fullname", "avaliation", "bonus"],
           where: {
             active: true,
             plan_id: {
@@ -194,7 +197,7 @@ const usersService = async (params) => {
     const nivelId = parseInt(params.tag);
     const tools = params.tools?.push(params.programmingLanguage);
     query = {
-      attributes: ["fullname", "avaliation"],
+      attributes: ["fullname", "avaliation", "bonus"],
       where: {
         active: true,
       },
@@ -242,6 +245,31 @@ const usersService = async (params) => {
 
   const users = await User.findAll(query);
 
+  if (type === "service") {
+    const usersIds = users.map((user) => user.id);
+
+    const reviews = await Review.findAll({
+      attributes: ["avaliation", "content", "created_at", "user_id"],
+      where: {
+        user_id: {
+          [Op.in]: usersIds,
+        },
+      },
+      order: [["created_at", "DESC"]],
+    });
+
+    users.forEach((user) => {
+      const userId = user.id;
+      const matchingAvaliation = reviews.find(
+        (avaliation) => avaliation.dataValues.user_id === userId
+      );
+      if (matchingAvaliation) {
+        user.dataValues.Avaliation = matchingAvaliation.dataValues;
+      } else {
+        user.dataValues.Avaliation = null;
+      }
+    });
+  }
   return users;
 };
 

@@ -18,7 +18,7 @@ const Points = sequelize.define("Points", {
     allowNull: false,
   },
   amount_paid: {
-    type: DataTypes.INTEGER,
+    type: DataTypes.DOUBLE,
     allowNull: false,
   },
   status: {
@@ -43,6 +43,9 @@ const Points = sequelize.define("Points", {
         msg: `Status must be one of: "CREDIT", "DEBIT"`,
       },
     },
+  },
+  process_id:{
+    type: DataTypes.INTEGER,
   },
 });
 

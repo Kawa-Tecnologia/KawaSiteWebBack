@@ -1,9 +1,10 @@
 const Recommendations = require("../models/recommendations");
 
 const recommendationsService = async (userId) => {
-  return await Recommendations.findAll({
+  return await Recommendations.findOne({
     where: {
       user_id: userId,
+
     },
   });
 };
@@ -12,6 +13,8 @@ const recommendationsIdService = async (email) => {
   return await Recommendations.findOne({
     where: {
       recommendation: email,
+      status: "REQUESTED"
+
     },
   });
 };
