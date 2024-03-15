@@ -26,7 +26,7 @@ app.use(express.json(), function (req, res, next) {
   next();
 });
   app.use(cors({
-    origin: '*'
+    origin: `${process.env.URL_FRONT}`
   }));
 const routes = require('./routes');
 const verifyToken = require('./middlewares/auth');
