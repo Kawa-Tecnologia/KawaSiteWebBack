@@ -1,8 +1,7 @@
 const express = require("express");
 const router = express.Router();
-const verifyTokenDev = require("../middlewares/auth_developers");
 const { webhooksCreateController } = require("../controllers/webhooks");
 
-router.post("/", verifyTokenDev, webhooksCreateController );
+router.post("/", webhooksCreateController );
 
 module.exports = router;
