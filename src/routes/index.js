@@ -18,6 +18,7 @@ const abandonedRequestsRoutes = require("./abandoned-requests");
 const webhooksRoutes = require("./webhooks");
 const professionalsRoutes = require("./professionals");
 const recommendationRoutes = require("./recommendations");
+const historyPointsRoutes = require("./history-points");
 router.use("/login", loginRoutes);
 router.use("/user", userRoutes);
 router.use("/orders", orderRoutes);
@@ -31,7 +32,7 @@ router.use("/tickets", ticketsRoutes);
 router.use("/notifications", notificationsRoutes);
 router.use("/professional", professionalsRoutes);
 router.use("/recommendations", recommendationRoutes);
-
+router.use("/history-points", historyPointsRoutes);
 router.use("/request-devs", requestDevsRoutes);
 router.use("/request-devs-records", requestDevsRecordsRoutes);
 router.use("/abandoned-requests", abandonedRequestsRoutes);
