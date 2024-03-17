@@ -37,9 +37,18 @@ const Order = sequelize.define(
     },
     points_required: DataTypes.INTEGER,
     amount: DataTypes.DOUBLE,
-    nfeId: DataTypes.STRING,
-    nfeStatus: DataTypes.STRING,
-    nfeLink: DataTypes.STRING,
+    nfeId: {
+      type: DataTypes.STRING,
+      allowNull: true,
+    },
+    nfeStatus: {
+      type: DataTypes.STRING,
+      allowNull: true,
+    },
+    nfeLink: {
+      type: DataTypes.STRING,
+      allowNull: true,
+    },
   },
   {
     timestamps: true,
