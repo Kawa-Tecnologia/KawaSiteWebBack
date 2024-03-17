@@ -2,6 +2,6 @@ const express = require("express");
 const router = express.Router();
 const { webhooksCreateController } = require("../controllers/webhooks");
 
-router.post("/", webhooksCreateController );
+router.post("/payments", webhooksCreateController );
 
 module.exports = router;

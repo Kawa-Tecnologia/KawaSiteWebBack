@@ -1,4 +1,4 @@
-const Payment = require("../models/receipts");
+const Payment = require("../models/payments");
 const Recommendations = require("../models/recommendations");
 const paymentsService = async (userId) => {
   return await Payment.findAll({
@@ -31,8 +31,7 @@ const paymentsCreateService = async (body) => {
       }
     );
   }
-  await Payment.create(body);
-  return "ok";
+  return await Payment.create(body);
 };
 
 const paymentsUpdateService = async (id, body) => {

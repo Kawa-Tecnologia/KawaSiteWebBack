@@ -1,0 +1,35 @@
+const { ordersCreateService } = require("./orders");
+const { paymentsCreateService } = require("./payments");
+const sendMail = require("./specifics/mail");
+const path = require("path");
+const fs = require("fs");
+const buyService = async (body) => {
+  const order = await ordersCreateService(body);
+
+  body.order_id = order.id;
+  const payment = await paymentsCreateService(body);
+
+  await order.update(
+    { payment_id: payment.id },
+    {
+      where: {
+        id: order.id,
+      },
+    }
+  );
+
+  const subject = `[Kawa Tecnologia] Solicitação de compra de pontos na plataforma: OrderID ${order.id}`;
+  // gerar nfe
+  const filePath = path.join(
+    __dirname,
+    "../assets/templates/payment-requested.html"
+  );
+
+  let html = fs.readFileSync(filePath, "utf8");
+
+  await sendMail(process.env.ADMIN_EMAIL, subject, html);
+};
+
+module.exports = {
+  buyService,
+};

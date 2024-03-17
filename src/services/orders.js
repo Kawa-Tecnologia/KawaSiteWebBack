@@ -17,8 +17,7 @@ const ordersIdService = async (id) => {
 };
 
 const ordersCreateService = async (body) => {
-  await Order.create(body);
-  return "ok";
+  return await Order.create(body);
 };
 
 const ordersUpdateService = async (id, body) => {
