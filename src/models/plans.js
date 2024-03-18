@@ -24,7 +24,7 @@ const Plans = sequelize.define(
         },
       },
     },
-    qr_code: DataTypes.TEXT,
+    endpoint: DataTypes.TEXT,
     period: {
       type: DataTypes.STRING,
       validate: {
@@ -38,8 +38,8 @@ const Plans = sequelize.define(
     active: DataTypes.BOOLEAN,
     preference_id: DataTypes.STRING,
     origin_preference_id: DataTypes.STRING,
-    discounted_percentage:  {
-      type: DataTypes.DOUBLE, 
+    discounted_percentage: {
+      type: DataTypes.DOUBLE,
       allowNull: false,
     },
     recommendation: {
@@ -67,7 +67,6 @@ const Plans = sequelize.define(
         },
       },
     },
-
   },
   {
     timestamps: true,

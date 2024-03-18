@@ -310,7 +310,7 @@ const userCreateService = async (body, ip) => {
     body.ProfessionalInfo.user_id = user.id;
     await ProfessionalInfos.create(body.ProfessionalInfo);
   }
-  return "ok";
+  return user;
 };
 
 const userRecoveryService = async (email) => {
