@@ -2,9 +2,6 @@ const { DataTypes } = require("sequelize");
 //const sequelize = require("../databases/mysql/index");
 const sequelize = require("../databases/postgres/index");
 
-const ProfessionalInfos = require("./professional");
-const Address = require("./addresses");
-
 const Webhooks = sequelize.define(
   "Webhooks",
   {
@@ -13,8 +10,8 @@ const Webhooks = sequelize.define(
       primaryKey: true,
       autoIncrement: true,
     },
-    jsonData:{
-      type: DataTypes.JSONB, 
+    jsonData: {
+      type: DataTypes.JSONB,
       allowNull: false,
     },
   },
@@ -24,6 +21,5 @@ const Webhooks = sequelize.define(
     updatedAt: "updated_at",
   }
 );
-
 
 module.exports = Webhooks;
