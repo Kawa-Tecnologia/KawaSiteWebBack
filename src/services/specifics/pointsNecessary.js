@@ -51,19 +51,15 @@ function calculatePointsForTerm(termInt, local) {
   }
 }
 
-function determinePoints(value, title, description, termInt, local) {
+function determinePoints(value, description, termInt, local) {
   let points = 0;
   if (
-    title.includes("loja") ||
-    title.includes("e-commerce") ||
     description.includes("loja") ||
     description.includes("e-commerce")
   ) {
     points = POINTS["loja"];
   } else if (
-    title.includes("institu") ||
     description.includes("institu") ||
-    title.includes("pessoa") ||
     description.includes("pessoa")
   ) {
     points = POINTS["institu"];
@@ -84,7 +80,6 @@ function determinePoints(value, title, description, termInt, local) {
 const pointsNecessary = (
   value,
   term,
-  title,
   description,
   type,
   local,
@@ -98,20 +93,20 @@ const pointsNecessary = (
   const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
 
   if (diffDays <= 7) {
-    return determinePoints(valueFloat, title, description, termInt, local);
+    return determinePoints(valueFloat,  description, termInt, local);
   } else if (diffDays <= 15) {
     return calculateDiscount(
-      determinePoints(valueFloat, title, description, termInt, local),
+      determinePoints(valueFloat,  description, termInt, local),
       5
     );
   } else if (diffDays <= 30) {
     return calculateDiscount(
-      determinePoints(valueFloat, title, description, termInt, local),
+      determinePoints(valueFloat,  description, termInt, local),
       10
     );
   } else {
     return calculateDiscount(
-      determinePoints(valueFloat, title, description, termInt, local),
+      determinePoints(valueFloat,  description, termInt, local),
       20
     );
   }

@@ -9,7 +9,6 @@ const RequestDev = sequelize.define(
       primaryKey: true,
       autoIncrement: true,
     },
-    title: DataTypes.STRING,
     description: DataTypes.TEXT,
     name: DataTypes.STRING,
     email: DataTypes.STRING,

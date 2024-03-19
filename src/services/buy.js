@@ -31,10 +31,11 @@ const buyService = async (body) => {
   await sendMail(process.env.ADMIN_EMAIL, subject, html);
 };
 
-const buySubscriptionService = async (body, ip)=>{
-
-  const user = await userCreateService(body, ip);
-  body.user_id = user.id
+const buySubscriptionService = async (body, ip) => {
+  if (!body.user_id) {
+    const user = await userCreateService(body, ip);
+    body.user_id = user.id;
+  }
   const order = await ordersCreateService(body);
 
   body.order_id = order.id;
@@ -59,8 +60,8 @@ const buySubscriptionService = async (body, ip)=>{
   let html = fs.readFileSync(filePath, "utf8");
 
   await sendMail(process.env.ADMIN_EMAIL, subject, html);
-}
+};
 module.exports = {
   buyService,
-  buySubscriptionService
+  buySubscriptionService,
 };

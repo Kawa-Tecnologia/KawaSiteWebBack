@@ -21,6 +21,7 @@ const recommendationRoutes = require("./recommendations");
 const historyPointsRoutes = require("./history-points");
 const buyRoutes = require("./buy");
 const trainingDevRoutes = require("./training-dev");
+const tasksRoutes = require("./tasks")
 router.use("/login", loginRoutes);
 router.use("/user", userRoutes);
 router.use("/orders", orderRoutes);
@@ -41,5 +42,6 @@ router.use("/abandoned-requests", abandonedRequestsRoutes);
 router.use("/webhooks", webhooksRoutes);
 router.use("/buy", buyRoutes);
 router.use("/training-dev", trainingDevRoutes);
+router.use("/tasks", tasksRoutes);
 
 module.exports = router;

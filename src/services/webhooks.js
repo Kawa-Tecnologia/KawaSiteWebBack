@@ -11,6 +11,8 @@ const { default: axios } = require("axios");
 const sequelize = require("../databases/postgres");
 const Points = require("../models/points");
 const Recommendations = require("../models/recommendations");
+const RequestDev = require("../models/requests_devs");
+const { Op } = require("sequelize");
 const webhooksCreateService = async (body) => {
   await Webhooks.create({ jsonData: body });
 
@@ -42,6 +44,10 @@ const webhooksCreateService = async (body) => {
       throw new Error("Order not found");
     }
     if (data.status === "approved") {
+      const paymentMethod = data.payment_method.type;
+      const today = new Date();
+      const nextDatedPayment = new Date(today);
+      nextDatedPayment.setMonth(nextDatedPayment.getMonth() + 1);
       await Order.update(
         { status: "APPROVED" },
         {
@@ -51,7 +57,12 @@ const webhooksCreateService = async (body) => {
         }
       );
       await Payments.update(
-        { status: "APPROVED" },
+        {
+          status: "APPROVED",
+          confirmation_date: new Date(),
+          method: paymentMethod,
+          next_date_payment: nextDatedPayment,
+        },
         {
           where: {
             order_id: order.id,
@@ -168,6 +179,53 @@ const webhooksCreateService = async (body) => {
   }
 };
 
+function analisyString(developerInput) {
+  const regexNumber = /^[0-9]+$/;
+
+  if (regexNumber.test(developerInput)) {
+    return {
+      where: {
+        id: parseInt(developerInput),
+      },
+    };
+  } else {
+    const searchValue = "%" + developerInput + "%";
+
+    return {
+      where: {
+        fullname: {
+          [Op.iLike]: searchValue,
+        },
+      },
+    };
+  }
+}
+
+const webhooksRequestCreateService = async (body) => {
+  const requestDevs = await RequestDev.findOne({
+    where: {
+      id: body.id,
+    },
+  });
+  if (requestDevs) {
+    const query = analisyString(body.developerInput);
+    const user = await Users.findOne(query);
+    if (user) {
+      await RequestDev.update(
+        {
+          user_id_requested: user.id,
+        },
+        {
+          where: {
+            id: requestDevs.id,
+          },
+        }
+      );
+    }
+  }
+};
+
 module.exports = {
   webhooksCreateService,
+  webhooksRequestCreateService,
 };

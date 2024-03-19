@@ -24,7 +24,6 @@ const requestDevsPerParamsService = async () => {
 
 const requestDevsCreateService = async (body, ip) => {
   const requestBody = {
-    title: body.title,
     description: body.description,
     name: body.name,
     email: body.email,
@@ -36,7 +35,6 @@ const requestDevsCreateService = async (body, ip) => {
     points_required: pointsNecessary(
       body.value,
       body.term,
-      body.title,
       body.description,
       body.type,
       body.local
@@ -72,8 +70,6 @@ const requestDevsCreateService = async (body, ip) => {
     let html = fs.readFileSync(filePath, "utf8");
     html = html.replace("{{email}}", process.env.SUPORTE_EMAIL);
     html = html.replace("{{id}}", id);
-
-    html = html.replace("{{titulo}}", body.title);
 
     await sendMail(user.email, subject, html);
     await whatsAppService();

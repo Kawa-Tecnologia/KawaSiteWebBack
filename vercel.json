@@ -12,5 +12,16 @@
             "src": "/(.*)",
             "dest": "/src/server.js"
         }
+    ],
+    "crons": [
+        {
+            "path": "/api/tasks/subscriptions",
+            "schedule": "0 1 * * *"
+        },
+        {
+            "path": "/api/tasks/unattended-service",
+            "schedule": "0 19 * * *"
+        }
+
     ]
 }
