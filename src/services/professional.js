@@ -11,23 +11,27 @@ const querySearch = (body, filteredSkills, presentation, filteredTools) => {
         [Op.or]: [
           {
             tag_id: parseInt(body.tag_id),
-          },{
+          },
+          {
             ...(filteredSkills?.length && {
               skills: {
-                [Op.contains]: filteredSkills
+                [Op.contains]: filteredSkills,
               },
             }),
-          },{
+          },
+          {
             ...(filteredTools?.length && {
               tools: {
-                [Op.contains]: filteredTools
+                [Op.contains]: filteredTools,
               },
-            }),},{
+            }),
+          },
+          {
             ...(presentation && {
               presentation: {
                 [Op.like]: presentation,
-              }
-            })
+              },
+            }),
           },
         ],
       },
@@ -57,7 +61,7 @@ const querySearch = (body, filteredSkills, presentation, filteredTools) => {
         tag_id: parseInt(body.tag_id),
         ...(filteredSkills?.length && {
           skills: {
-            [Op.contains]: filteredSkills
+            [Op.contains]: filteredSkills,
           },
         }),
         ...(filteredTools?.length && {
@@ -97,12 +101,12 @@ const querySearch = (body, filteredSkills, presentation, filteredTools) => {
         tag_id: parseInt(body.tag_id),
         ...(filteredSkills?.length && {
           skills: {
-            [Op.contains]: filteredSkills
+            [Op.contains]: filteredSkills,
           },
         }),
         ...(filteredTools?.length && {
           tools: {
-            [Op.contains]: filteredTools
+            [Op.contains]: filteredTools,
           },
         }),
         ...(presentation && {
