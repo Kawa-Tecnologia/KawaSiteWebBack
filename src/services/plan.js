@@ -1,5 +1,5 @@
 const Plans = require("../models/plans");
-const createPreference = require("./specifics/mercadoPago");
+const createPreference = require("./specifics/gateways/mercadoPago");
 const plansIdService = async (id) => {
   return await Plans.findOne({
     where: {

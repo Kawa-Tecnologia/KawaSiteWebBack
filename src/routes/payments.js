@@ -13,7 +13,7 @@ const {
   paymentsCreateController,
   paymentsUpdateController,
 } = require("../controllers/payments");
-router.get("/:user", verifyToken, paymentsController);
+router.get("/:user_id", verifyToken, paymentsController);
 
 router.get("/:id", verifyToken, paymentsIdController);
 

@@ -1,11 +1,23 @@
 const Payment = require("../models/payments");
 const Recommendations = require("../models/recommendations");
-const paymentsService = async (userId) => {
-  return await Payment.findAll({
-    where: {
-      user_id: userId,
-    },
-  });
+const paymentsService = async (userId, queryString) => {
+  let query;
+  if (queryString) {
+    query = {
+      where: {
+        user_id: userId,
+        ...queryString,
+      },
+    };
+  } else {
+    query = {
+      where: {
+        user_id: userId,
+      },
+    };
+  }
+
+  return await Payment.findAll(query);
 };
 
 const paymentsIdService = async (id) => {

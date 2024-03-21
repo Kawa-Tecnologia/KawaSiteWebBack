@@ -13,7 +13,7 @@ const paymentsController = async (req, res) => {
       });
     }
     const { user_id } = req.params;
-    const payments = await paymentsService(user_id);
+    const payments = await paymentsService(user_id, req.query);
     res.status(200).json({ message: "Pagamentos encontrados", payments });
   } catch (error) {
     await createLogs("paymentsController", error);
