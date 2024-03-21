@@ -1,5 +1,6 @@
 const RequestDevRecords = require("../models/requests_devs_records");
 const Review = require("../models/reviews");
+const averageRating = require("./specifics/averageRating");
 const reviewService = async (query) => {
   const whereClause = {};
 
@@ -21,15 +22,26 @@ const reviewIdService = async (id) => {
 };
 
 const reviewCreateService = async (body) => {
-  if (body.receive_user_id === 0) {
+  if (!body.receive_user_id) {
     const project = await RequestDevRecords.findOne({
       where: {
         request_dev_id: body.project_id,
       },
     });
-
+    if (!body.avaliation) {
+      const numbers = [
+        body.service,
+        body.technical_knowledge,
+        body.practicality,
+        body.availability,
+        body.term,
+        body.resolution,
+      ].filter((body) => body > 0);
+      body.avaliation = averageRating(numbers);
+    }
     body.receive_user_id = project.user_id;
   }
+
   return await Review.create(body);
 };
 

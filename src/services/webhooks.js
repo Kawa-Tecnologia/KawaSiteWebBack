@@ -169,7 +169,7 @@ const webhooksCreateService = async (body) => {
       // gerar nfe
       const filePath = path.join(
         __dirname,
-        "../assets/templates/acomplished-service.html"
+        "../assets/templates/accomplished-service.html"
       );
 
       let html = fs.readFileSync(filePath, "utf8");

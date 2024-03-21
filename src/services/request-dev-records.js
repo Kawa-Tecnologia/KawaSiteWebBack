@@ -42,7 +42,6 @@ const requestDevsRecordsCreateService = async (body) => {
     };
     const requestRecord = await RequestDevRecords.create(receiptBody);
 
-  
     await Users.update(
       { points: sequelize.literal(`points - ${body.points_required}`) },
       {
@@ -96,15 +95,17 @@ const requestDevsRecordsUpdateService = async (id, bodyUpdate) => {
     const subject = `[Kawa Solutions] Realização de Serviço Solicitado ID: ${id}`;
     const filePath = path.join(
       __dirname,
-      "../assets/templates/acomplished-service.html"
+      "../assets/templates/accomplished-service.html"
     );
 
     let html = fs.readFileSync(filePath, "utf8");
     const userName = user.fullname;
     html = html.replace("{{userName}}", userName);
+    html = html.replace("{{name}}", requestDevRecords.RequestDev.name);
     html = html.replace("{{email}}", requestDevRecords.RequestDev.email);
     html = html.replace("{{userName1}}", userName);
     html = html.replace("{{serviceId}}", requestDevRecords.RequestDev.id);
+    html = html.replace("{{URL_FRONT}}", process.env.URL_FRONT);
 
     await sendMail(requestDevRecords.RequestDev.email, subject, html);
   }
