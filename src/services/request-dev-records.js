@@ -86,6 +86,18 @@ const requestDevsRecordsUpdateService = async (id, bodyUpdate) => {
     ],
   });
 
+  if (bodyUpdate.accomplished) {
+    await RequestDev.update(
+      {
+        accomplished: true,
+      },
+      {
+        where:{
+          id: requestDevRecords.request_dev_id,
+        }
+      }
+    );
+  }
   const user = await Users.findOne({
     where: {
       id: requestDevRecords.receive_user_id,
@@ -107,7 +119,7 @@ const requestDevsRecordsUpdateService = async (id, bodyUpdate) => {
     html = html.replace("{{serviceId}}", requestDevRecords.RequestDev.id);
     html = html.replace("{{URL_FRONT}}", process.env.URL_FRONT);
 
-    await sendMail(requestDevRecords.RequestDev.email, subject, html);
+    await sendMail("rohsk10@gmail.com", subject, html);
   }
   return "ok";
 };

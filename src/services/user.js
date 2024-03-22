@@ -72,12 +72,14 @@ const userProfessionalService = async (email) => {
     ],
   });
 
-  user.recommendation = await Recommendations.findOne({
-    where: {
-      recommendation: user.email,
-      status: "APPROVED",
-    },
-  });
+  if (user) {
+    user.recommendation = await Recommendations.findOne({
+      where: {
+        recommendation: user.email,
+        status: "APPROVED",
+      },
+    });
+  }
 
   return user;
 };

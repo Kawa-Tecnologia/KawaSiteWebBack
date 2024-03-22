@@ -39,7 +39,7 @@ const reviewCreateService = async (body) => {
       ].filter((body) => body > 0);
       body.avaliation = averageRating(numbers);
     }
-    body.receive_user_id = project.user_id;
+    body.receive_user_id = project.receive_user_id;
   }
 
   return await Review.create(body);
