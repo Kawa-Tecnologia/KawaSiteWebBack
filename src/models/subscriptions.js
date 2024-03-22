@@ -32,15 +32,6 @@ const Subscriptions = sequelize.define(
     },
     user_id: DataTypes.INTEGER,
     order_id: DataTypes.INTEGER,
-    type: {
-      type: DataTypes.STRING,
-      validate: {
-        isIn: {
-          args: [["points_adquired", "subscription"]],
-          msg: `Status must be one of: "points_adquired", "subscription"`,
-        },
-      },
-    },
     last_payment: DataTypes.DATE,
     next_date_payment: DataTypes.DATE,
     payment_id:  DataTypes.INTEGER,

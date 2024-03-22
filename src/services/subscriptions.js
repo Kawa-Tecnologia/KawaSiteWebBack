@@ -20,7 +20,7 @@ const subscriptionsService = async (userId, queryString) => {
     };
   }
 
-  return await Subscriptions.findAll(query);
+  return await Subscriptions.findOne(query);
 };
 
 const subscriptionsIdService = async (id) => {
@@ -36,7 +36,7 @@ const subscriptionsCreateService = async (body) => {
 };
 
 const subscriptionsUpdateService = async (id, body) => {
-  const status = body.status === "ACTIVE" ? "authorized" : body.status;
+  const status = body.status === "ACTIVE" ? "authorized" : body.status.toLowerCase();
   if (body.external_id) {
     await updateSubscriptions(body.external_id, status);
   } else {

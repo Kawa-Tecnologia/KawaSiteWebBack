@@ -170,7 +170,7 @@ const professionalUpdateService = async (id, body) => {
 
 const professionalUserUpdateService = async (userId, body) => {
   if (body.tag_id) {
-    body.tag_id = parseInt(body.tag_id);
+    body.tag_id = parseInt(body.Tag.id);
   }
   return await ProfessionalInfo.update(body, {
     where: {

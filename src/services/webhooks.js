@@ -13,6 +13,7 @@ const Points = require("../models/points");
 const Recommendations = require("../models/recommendations");
 const RequestDev = require("../models/requests_devs");
 const { Op } = require("sequelize");
+const Subscriptions = require("../models/subscriptions");
 const webhooksCreateService = async (body) => {
   await Webhooks.create({ jsonData: body });
 
@@ -69,22 +70,48 @@ const webhooksCreateService = async (body) => {
           },
         }
       );
-      await Users.update(
-        { points: sequelize.literal(`points + ${order.points_required}`) },
-        {
-          where: {
-            id: order.user_id,
+      if (order.type === "subscription") {
+        await Subscriptions.update(
+          {
+            status: "ACTIVE",
+            last_payment: new Date(),
+            next_date_payment: nextDatedPayment,
           },
+          {
+            where: {
+              user_id: order.user_id,
+            },
+          }
+        );
+      }
+      if (order.type === "points_acquired") {
+        await Users.update(
+          { points: sequelize.literal(`points + ${order.points_required}`) },
+          {
+            where: {
+              id: order.user_id,
+            },
+          }
+        );
+        await Points.create({
+          user_id: order.user_id,
+          points_acquired: order.points_required,
+          amount_paid: data.transaction_amount,
+          status: "APPROVED",
+          type: "CREDIT",
+          process_id: order.id,
+        });
+
+        const recommendation = await Recommendations.findOne({
+          recommendation: order.User.email,
+        });
+        if (recommendation) {
+          await Recommendations.update(
+            { status: "PAID" },
+            { id: recommendation.id }
+          );
         }
-      );
-      await Points.create({
-        user_id: order.user_id,
-        points_acquired: order.points_required,
-        amount_paid: data.transaction_amount,
-        status: "APPROVED",
-        type: "CREDIT",
-        process_id: order.id,
-      });
+      }
       const subject = `[Kawa Tecnologia] Pagamento aprovado na plataforma: OrderID ${order.id}`;
       // gerar nfe
       const filePath = path.join(
@@ -92,15 +119,6 @@ const webhooksCreateService = async (body) => {
         "../assets/templates/payment-approved.html"
       );
 
-      const recommendation = await Recommendations.findOne({
-        recommendation: order.User.email,
-      });
-      if (recommendation) {
-        await Recommendations.update(
-          { status: "PAID" },
-          { id: recommendation.id }
-        );
-      }
       let html = fs.readFileSync(filePath, "utf8");
 
       await generateNF();
