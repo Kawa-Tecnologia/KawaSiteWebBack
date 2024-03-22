@@ -1,5 +1,8 @@
 const createLogs = require("../services/specifics/createLogs");
-const { webhooksCreateService, webhooksRequestCreateService } = require("../services/webhooks");
+const {
+  webhooksCreateService,
+  webhooksRequestCreateService,
+} = require("../services/webhooks");
 
 const webhooksCreateController = async (req, res) => {
   try {
@@ -8,7 +11,7 @@ const webhooksCreateController = async (req, res) => {
         message: "Body não encontrado",
       });
     }
-    if (req.headers?.x-signature !== process.env.SECRET_SIGNATURE_MP) {
+    if (req.headers?.["x-signature"] !== process.env.SECRET_SIGNATURE_MP) {
       return res.status(400).json({
         message: "Requisição invalida",
       });
@@ -29,7 +32,7 @@ const webhooksRequestCreateController = async (req, res) => {
         message: "Body não encontrado",
       });
     }
-    if (req.headers?.['x-api-key'] !== process.env.API_KEY_WEBHOOK) {
+    if (req.headers?.["x-api-key"] !== process.env.API_KEY_WEBHOOK) {
       return res.status(400).json({
         message: "Requisição invalida",
       });
@@ -43,8 +46,8 @@ const webhooksRequestCreateController = async (req, res) => {
     res.status(400).json({ message: error.message });
   }
 };
-webhooksRequestCreateController
+webhooksRequestCreateController;
 module.exports = {
   webhooksCreateController,
-  webhooksRequestCreateController
+  webhooksRequestCreateController,
 };
