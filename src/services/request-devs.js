@@ -1,7 +1,7 @@
 const RequestDev = require("../models/requests_devs");
 const Users = require("../models/users");
 const sendMail = require("./specifics/mail");
-const pointsNecessary = require("./specifics/pointsNecessary");
+const { pointsNecessary } = require("./specifics/pointsNecessary");
 const whatsAppService = require("./specifics/whatsapp");
 const fs = require("fs");
 const path = require("path");
@@ -59,8 +59,19 @@ const requestDevsCreateService = async (body, ip) => {
   await sendMail(body.email, subject, html);
   await whatsAppService();
 
-  if (parseInt(body.user_id_requested) > 0) {
-    const user = await Users.findOne({ where: { id: parseInt(body.user_id_requested) } });
+  return "ok";
+};
+
+const requestDevsUpdateService = async (id, bodyUpdate) => {
+  await RequestDev.update(bodyUpdate, {
+    where: {
+      id: id,
+    },
+  });
+  if (parseInt(bodyUpdate.user_id_requested) > 0) {
+    const user = await Users.findOne({
+      where: { id: parseInt(bodyUpdate.user_id_requested) },
+    });
     const subject = `[Kawa Solutions] Cliente Solicitou seu Serviço ID: ${id}`;
     const filePath = path.join(
       __dirname,
@@ -74,16 +85,7 @@ const requestDevsCreateService = async (body, ip) => {
     await sendMail(user.email, subject, html);
     await whatsAppService();
   }
-
   return "ok";
-};
-
-const requestDevsUpdateService = async (id, bodyUpdate) => {
-  return await RequestDev.update(bodyUpdate, {
-    where: {
-      id: id,
-    },
-  });
 };
 
 const requestDevsDeleteService = async (id) => {

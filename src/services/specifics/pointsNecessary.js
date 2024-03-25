@@ -3,7 +3,7 @@ const POINTS = {
   institu: 2000,
   pessoa: 2000,
   values: {
-    0: 750,
+    1: 750,
     50: 1000,
     100: 1500,
     150: 2000,
@@ -14,49 +14,44 @@ const POINTS = {
   },
 };
 
-const DISCOUNTS = {
-  7: 0.05,
-  15: 0.1,
-  30: 0.2,
-};
-
 function calculateDiscount(value, discount) {
   return value - (discount / 100) * value;
 }
 
-function calculatePoints(value, discounts, threshold) {
-  let discount = 0;
-  for (const [days, percent] of Object.entries(discounts)) {
-    if (threshold <= days) {
-      discount = percent;
+function calculatePoints(value) {
+  let points = 0;
+  for (const [threshold, pointValue] of Object.entries(POINTS.values)) {
+    if (value >= Number(threshold)) {
+      points = pointValue;
+    } else {
       break;
     }
   }
-  return calculateDiscount(value, discount);
+  return points;
 }
 
 function calculatePointsForTerm(termInt, local) {
   const onlinePoints = {
     7: 2000,
     15: 2500,
-    30: 3000
+    30: 3000,
   };
 
-  const threshold = Object.keys(onlinePoints).find(threshold => termInt < parseInt(threshold));
+  let points = 2000;
 
-  if (threshold && local === 'online') {
-    return onlinePoints[threshold];
-  } else {
-    return 2000; 
+  for (const [threshold, pointValue] of Object.entries(onlinePoints)) {
+    if (termInt <= Number(threshold) && local === "online") {
+      points = pointValue;
+      break;
+    }
   }
+
+  return points;
 }
 
-function determinePoints(value, description, termInt, local) {
+function determinePoints(value, description, termInt, local, type) {
   let points = 0;
-  if (
-    description.includes("loja") ||
-    description.includes("e-commerce")
-  ) {
+  if (description.includes("loja") || description.includes("e-commerce")) {
     points = POINTS["loja"];
   } else if (
     description.includes("institu") ||
@@ -64,52 +59,45 @@ function determinePoints(value, description, termInt, local) {
   ) {
     points = POINTS["institu"];
   } else if (value > 0) {
-    for (const [threshold, discount] of Object.entries(DISCOUNTS)) {
-      points = calculatePoints(value, discount, threshold);
-    }
+    points = calculatePoints(value);
   } else if (termInt > 0) {
     points = calculatePointsForTerm(termInt, local);
   } else if (local === "in person") {
     points = 1000;
   } else {
-    points = 2000;
+    points = 1500;
   }
   return points;
 }
 
-const pointsNecessary = (
-  value,
-  term,
-  description,
-  type,
-  local,
-  created_at
-) => {
+const pointsNecessary = (value, term, description, type, local) => {
   const valueFloat = parseFloat(value);
   const termInt = parseInt(term);
 
-  const today = new Date();
-  const diffTime = Math.abs(today - created_at);
-  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-
-  if (diffDays <= 7) {
-    return determinePoints(valueFloat,  description, termInt, local);
-  } else if (diffDays <= 15) {
-    return calculateDiscount(
-      determinePoints(valueFloat,  description, termInt, local),
-      5
-    );
-  } else if (diffDays <= 30) {
-    return calculateDiscount(
-      determinePoints(valueFloat,  description, termInt, local),
-      10
-    );
-  } else {
-    return calculateDiscount(
-      determinePoints(valueFloat,  description, termInt, local),
-      20
-    );
-  }
+  return determinePoints(valueFloat, description, termInt, local, type);
 };
 
-module.exports = pointsNecessary;
+const pointsNecessaryWithDiscount = (requestDev) => {
+  const DISCOUNTS = {
+    7: 0.05,
+    15: 0.1,
+    30: 0.2,
+    0: 0,
+  };
+
+  const today = new Date();
+  const createdAt = new Date(requestDev.created_at);
+
+  const diffTime = Math.abs(today - createdAt);
+  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+  if (diffDays <= 7) {
+    return calculateDiscount(requestDev.calculateDiscount, DISCOUNTS[7]);
+  } else if (diffDays <= 15) {
+    return calculateDiscount(requestDev.calculateDiscount, DISCOUNTS[15]);
+  } else if (diffDays <= 30) {
+    return calculateDiscount(requestDev.calculateDiscount, DISCOUNTS[30]);
+  } else {
+    return requestDev.points_required;
+  }
+};
+module.exports = { pointsNecessary, pointsNecessaryWithDiscount };

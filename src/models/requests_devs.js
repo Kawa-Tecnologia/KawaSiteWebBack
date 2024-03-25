@@ -9,10 +9,51 @@ const RequestDev = sequelize.define(
       primaryKey: true,
       autoIncrement: true,
     },
-    description: DataTypes.TEXT,
-    name: DataTypes.STRING,
-    email: DataTypes.STRING,
-    phone: DataTypes.STRING,
+    description: {
+      type: DataTypes.TEXT,
+      require: true,
+      allowNull: false,
+      validate: {
+        notEmpty: {
+          args: true,
+          msg: "Description cannot be empty",
+        },
+      },
+    },
+
+    name: {
+      type: DataTypes.STRING,
+      require: true,
+      allowNull: false,
+      validate: {
+        notEmpty: {
+          args: true,
+          msg: "Name cannot be empty",
+        },
+      },
+    },
+    email: {
+      type: DataTypes.STRING,
+      require: true,
+      allowNull: false,
+      validate: {
+        notEmpty: {
+          args: true,
+          msg: "Email cannot be empty",
+        },
+      },
+    },
+    phone: {
+      type: DataTypes.STRING,
+      require: true,
+      allowNull: false,
+      validate: {
+        notEmpty: {
+          args: true,
+          msg: "Phone cannot be empty",
+        },
+      },
+    },
     ip_adress: DataTypes.STRING,
     type: {
       type: DataTypes.STRING,
@@ -42,20 +83,25 @@ const RequestDev = sequelize.define(
     term: DataTypes.INTEGER,
     date: DataTypes.DATE || null,
     active: DataTypes.BOOLEAN,
-    points_required: DataTypes.INTEGER,
+    points_required: {
+      type: DataTypes.INTEGER,
+      require: true,
+      validate: {
+        notEmpty: {
+          args: true,
+          msg: "Points cannot be empty",
+        },
+      },
+    },
     accomplished: DataTypes.BOOLEAN,
     value: DataTypes.DOUBLE,
     cep: DataTypes.STRING,
-    local:{
+    local: {
       type: DataTypes.STRING,
       validate: {
         isIn: {
-          args: [
-            [
-             "online","in person"
-            ],
-          ],
-          msg: `Status must be one of:"online","in person"`
+          args: [["online", "in person"]],
+          msg: `Status must be one of:"online","in person"`,
         },
       },
     },
