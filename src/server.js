@@ -43,7 +43,7 @@ app.use(
 );
 const routes = require("./routes");
 const verifyToken = require("./middlewares/auth");
-const { configureSocket } = require("./socketConfig");
+//const { configureSocket } = require("./socketConfig");
 //const io = configureSocket(server);
 
 app.use("/api", routes);
