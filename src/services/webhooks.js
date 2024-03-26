@@ -14,7 +14,6 @@ const Recommendations = require("../models/recommendations");
 const RequestDev = require("../models/requests_devs");
 const { Op } = require("sequelize");
 const Subscriptions = require("../models/subscriptions");
-const { configureSocket } = require("../socketConfig");
 const webhooksCreateService = async (body) => {
   await Webhooks.create({ jsonData: body });
 
@@ -125,11 +124,7 @@ const webhooksCreateService = async (body) => {
       await generateNF();
       await sendMail(process.env.ADMIN_EMAIL, subject, html);
       await sendMail(order.User.email, subject, html);
-      const io = configureSocket();
-      io.emit("points", {
-        user_id: order.User.id,
-        pontos_acquired: order.points_required,
-      });
+
     } else if (data.status === "refunded" || data.status === "charged_back") {
       await Order.update(
         { status: "REFUNDED" },
@@ -199,10 +194,6 @@ const webhooksCreateService = async (body) => {
       let html = fs.readFileSync(filePath, "utf8");
 
       await sendMail(process.env.PLATFORM_EMAIL, subject, html);
-      io.emit("points", {
-        user_id: order.User.id,
-        pontos_acquired: -order.points_required,
-      });
     }
   }
 };
