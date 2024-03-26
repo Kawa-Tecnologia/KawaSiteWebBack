@@ -94,7 +94,7 @@ const usersService = async (params) => {
   let query =
     type === "service"
       ? {
-          attributes: ["id", "fullname", "avaliation", "bonus"],
+          attributes: ["id", "fullname", "avaliation", "bonus", "email", "phone"],
           where: {
             active: true,
             plan_id: {
@@ -129,7 +129,7 @@ const usersService = async (params) => {
         }
       : type === "platform"
       ? {
-          attributes: ["fullname", "avaliation", "bonus"],
+          attributes: ["fullname", "avaliation", "bonus", "email", "phone"],
           where: {
             active: true,
           },
@@ -164,7 +164,7 @@ const usersService = async (params) => {
           ],
         }
       : {
-          attributes: ["fullname", "avaliation", "bonus"],
+          attributes: ["fullname", "avaliation", "bonus", "email", "phone"],
           where: {
             active: true,
             plan_id: {
@@ -199,7 +199,7 @@ const usersService = async (params) => {
     const nivelId = parseInt(params.tag);
     const tools = params.tools?.push(params.programmingLanguage);
     query = {
-      attributes: ["fullname", "avaliation", "bonus"],
+      attributes: ["fullname", "avaliation", "bonus", "email", "phone"],
       where: {
         active: true,
       },

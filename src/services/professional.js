@@ -190,7 +190,7 @@ const professionalSearchService = async (body) => {
   if (professionals.length) {
     const usersIds = professionals.map((professional) => professional.user_id);
     return await Users.findAll({
-      attributes: ["fullname", "avaliation"],
+      attributes: ["fullname", "avaliation", "email", "phone"],
       where: {
         active: true,
         id: {
