@@ -1,15 +1,13 @@
 const express = require("express");
-const http = require("http");
+const { createServer } = require("http");
 const helmet = require("helmet");
 const cors = require("cors");
-const socketIo = require("socket.io");
 const dotenv = require("dotenv");
 const tooBusyCheck = require("./too-busy");
 
 dotenv.config();
 const app = express();
-const server = http.createServer(app);
-const io = socketIo(server);
+const server = createServer(app);
 
 const PORT = process.env.PORT || 3001;
 app.use(tooBusyCheck);
@@ -45,19 +43,15 @@ app.use(
 );
 const routes = require("./routes");
 const verifyToken = require("./middlewares/auth");
+const { configureSocket } = require("./socketConfig");
+const io = configureSocket(server);
 
 app.use("/api", routes);
 
 app.get("/recurso-protegido", verifyToken, (req, res) => {
   res.json({ message: "Este é um recurso protegido", user: req.user });
 });
-io.on("connection", (socket) => {
-  console.log("Novo cliente conectado");
 
-  socket.on("disconnect", () => {
-    console.log("Cliente desconectado");
-  });
-});
 
 server.listen(PORT, () => {
   require("./databases/postgres/initialize");
