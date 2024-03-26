@@ -38,13 +38,11 @@ app.use((req, res, next) => {
 });
 app.use(
   cors({
-    origin: "*",
+    origin: `${process.env.URL_FRONT}`,
   })
 );
 const routes = require("./routes");
 const verifyToken = require("./middlewares/auth");
-//const { configureSocket } = require("./socketConfig");
-//const io = configureSocket(server);
 
 app.use("/api", routes);
 
