@@ -38,7 +38,7 @@ app.use((req, res, next) => {
 });
 app.use(
   cors({
-    origin: `${process.env.URL_FRONT}`,
+    origin: "*",
   })
 );
 const routes = require("./routes");
