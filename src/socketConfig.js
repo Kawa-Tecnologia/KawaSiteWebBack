@@ -3,7 +3,7 @@ const { Server } = require("socket.io");
 function configureSocket(server) {
   const io = new Server(server, {
     cors: {
-      origin: `${process.env.URL_FRONT}`,
+      origin: "*",
     },
   });
 
