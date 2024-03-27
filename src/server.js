@@ -3,14 +3,12 @@ const { createServer } = require("http");
 const helmet = require("helmet");
 const cors = require("cors");
 const dotenv = require("dotenv");
-const tooBusyCheck = require("./too-busy");
 
 dotenv.config();
 const app = express();
 const server = createServer(app);
 
 const PORT = process.env.PORT || 3001;
-app.use(tooBusyCheck);
 app.use(helmet());
 app.use(express.json(), function (req, res, next) {
   res.header("Allow", "OPTIONS, GET, POST");
@@ -38,7 +36,7 @@ app.use((req, res, next) => {
 });
 app.use(
   cors({
-    origin: "*",
+    origin: `${process.env.URL_FRONT}`,
   })
 );
 const routes = require("./routes");
