@@ -327,6 +327,7 @@ const userRecoveryService = async (email) => {
 
   let html = fs.readFileSync(filePath, "utf8");
   html = html.replace("{{USER_EMAIL}}", email);
+  html = html.replace("{{URL_FRONT}}", process.env.URL_FRONT);
 
   await sendMail(email, "Recuperação de Senha", html);
 
@@ -352,6 +353,7 @@ const userUpdatePasswordService = async (email, password) => {
 
   let html = fs.readFileSync(filePath, "utf8");
   html = html.replace("{{USER_EMAIL}}", email);
+  html = html.replace("{{URL_FRONT}}", process.env.URL_FRONT);
 
   await sendMail(email, "Recuperação de Senha", html);
 
