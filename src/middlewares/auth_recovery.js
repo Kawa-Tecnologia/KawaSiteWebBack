@@ -2,7 +2,7 @@ const jwt = require("jsonwebtoken");
 
 function verifyTokenRecovery(req, res, next) {
   const token = req.headers.authorization;
-  const SECRET_KEY = "secretpassword1"; // Chave secreta para assinar tokens JWT
+  const SECRET_KEY = "secretpassword1"; 
   const tokenWithoutBearer = token?.replace("Bearer ", "");
   if (!token) {
     return res.status(401).json({ error: "Token não fornecido" });
