@@ -14,6 +14,8 @@ const Recommendations = require("../models/recommendations");
 const RequestDev = require("../models/requests_devs");
 const { Op } = require("sequelize");
 const Subscriptions = require("../models/subscriptions");
+const generateNF = require("./specifics/generatedNF");
+const { sendPointsUpdated } = require("../socketConfig");
 const webhooksCreateService = async (body) => {
   await Webhooks.create({ jsonData: body });
 
@@ -45,7 +47,7 @@ const webhooksCreateService = async (body) => {
       throw new Error("Order not found");
     }
     if (data.status === "approved") {
-      const paymentMethod = data.payment_method.type;
+      const paymentMethod = data.payment_method.type.toUpperCase();
       const today = new Date();
       const nextDatedPayment = new Date(today);
       nextDatedPayment.setMonth(nextDatedPayment.getMonth() + 1);
@@ -84,7 +86,7 @@ const webhooksCreateService = async (body) => {
           }
         );
       }
-      if (order.type === "points_acquired") {
+      if (order.type === "points_adquired") {
         await Users.update(
           { points: sequelize.literal(`points + ${order.points_required}`) },
           {
@@ -124,6 +126,7 @@ const webhooksCreateService = async (body) => {
       await generateNF();
       await sendMail(process.env.ADMIN_EMAIL, subject, html);
       await sendMail(order.User.email, subject, html);
+      sendPointsUpdated(order.User.id, order.User.points + order.points_required); 
 
     } else if (data.status === "refunded" || data.status === "charged_back") {
       await Order.update(

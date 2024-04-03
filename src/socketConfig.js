@@ -1,7 +1,9 @@
 const { Server } = require("socket.io");
 
+let io;
+
 function configureSocket(server) {
-  const io = new Server(server, {
+  io = new Server(server, {
     cors: {
       origin: `${process.env.URL_FRONT}`,
     },
@@ -9,13 +11,13 @@ function configureSocket(server) {
 
   io.on("connection", (socket) => {
     console.log("Novo cliente conectado");
-
-    socket.on("disconnect", () => {
-      console.log("Cliente desconectado");
-    });
   });
 
   return io;
 }
 
-module.exports = { configureSocket };
+function sendPointsUpdated(userId, pointsTotal) {
+  io.emit("pointsUpdated", { userId, pointsTotal });
+}
+
+module.exports = { configureSocket, sendPointsUpdated };
