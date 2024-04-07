@@ -2,7 +2,7 @@ const nodemailer = require("nodemailer");
 
 const sendMail = async (destinatario, assunto, corpoHTML, attachments) => {
   const mailOptions = {
-    from: process.env.USER_EMAIL,
+    from: `Kawa Tecnologia<${process.env.USER_EMAIL}>`,
     to: destinatario,
     subject: assunto,
     html: corpoHTML,

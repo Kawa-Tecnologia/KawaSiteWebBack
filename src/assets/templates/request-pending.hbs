@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[Kawa Devs] Solicitações pendentes, aproveite!</title>
+    <style>
+        .card {
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 10px;
+            margin-bottom: 10px;
+            background-color: #f9f9f9;
+        }
+
+        .login-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            font-weight: bold;
+            text-decoration: none;
+            color: #fff;
+            background-color: #007bff;
+            border: 1px solid #007bff;
+            border-radius: 5px;
+            padding: 10px 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Solicitações pendentes, aproveite!</h2>
+
+    <p>Segue abaixo, solicitações que ainda não foram atendidas, entre na plataforma e não deixe escapar essas oportunidades!</p>
+
+    {{#each requestDevs}}
+    <div class="card">
+        <h3>{{description}}</h3>
+        <p><strong>Nome:</strong> {{name}}</p>
+        <p><strong>Tipo:</strong> {{type}}</p>
+        <p><strong>Pontos Necessários:</strong> {{points_required}}</p>
+    </div>
+    {{/each}}
+
+    <a href="{{URL_FRONT}}/devs/login" class="login-link" style="color: #fff;">Efetuar login</a>
+</body>
+
+</html>

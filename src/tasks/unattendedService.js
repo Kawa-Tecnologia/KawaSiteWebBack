@@ -31,10 +31,10 @@ const unattendedService = async () => {
     html = html.replace("{{name}}", request.name);
     html = html.replace(
       "{{URL_SEARCH_DEV}}",
-      `${process.env.URL_FRONT}/request-dev?id=${request.id}`
+      `${process.env.URL_FRONT}/request-devs/id=${request.id}`
     );
 
-    await sendMail("rohsk10@gmail.com", subject, html);
+    await sendMail(request.email, subject, html);
   }
 };
 
