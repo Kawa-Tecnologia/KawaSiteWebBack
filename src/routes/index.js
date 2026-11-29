@@ -1,49 +1,16 @@
 const express = require("express");
 const router = express.Router();
 
-const loginRoutes = require("./login");
 const userRoutes = require("./users");
-const orderRoutes = require("./orders");
-const paymentRoutes = require("./payments");
-const projectRoutes = require("./projects");
 const reviewRoutes = require("./reviews");
-const receiptRoutes = require("./receipts");
-const tokenRoutes = require("./verifyToken");
-const planRoutes = require("./plans");
 const requestDevsRoutes = require("./request-devs");
-const requestDevsRecordsRoutes = require("./request-devs-records");
-const ticketsRoutes = require("./tickets");
-const notificationsRoutes = require("./notifications");
 const abandonedRequestsRoutes = require("./abandoned-requests");
 const webhooksRoutes = require("./webhooks");
-const professionalsRoutes = require("./professionals");
-const recommendationRoutes = require("./recommendations");
-const historyPointsRoutes = require("./history-points");
-const buyRoutes = require("./buy");
-const trainingDevRoutes = require("./training-dev");
-const tasksRoutes = require("./tasks");
-const subscriptionsRoutes = require("./subscriptions")
-router.use("/login", loginRoutes);
+
 router.use("/user", userRoutes);
-router.use("/orders", orderRoutes);
-router.use("/payments", paymentRoutes);
-router.use("/projects", projectRoutes);
 router.use("/reviews", reviewRoutes);
-router.use("/receipts", receiptRoutes);
-router.use("/verifyToken", tokenRoutes);
-router.use("/plans", planRoutes);
-router.use("/tickets", ticketsRoutes);
-router.use("/notifications", notificationsRoutes);
-router.use("/professional", professionalsRoutes);
-router.use("/recommendations", recommendationRoutes);
-router.use("/history-points", historyPointsRoutes);
 router.use("/request-devs", requestDevsRoutes);
-router.use("/request-devs-records", requestDevsRecordsRoutes);
 router.use("/abandoned-requests", abandonedRequestsRoutes);
 router.use("/webhooks", webhooksRoutes);
-router.use("/buy", buyRoutes);
-router.use("/training-dev", trainingDevRoutes);
-router.use("/tasks", tasksRoutes);
-router.use("/subscriptions", subscriptionsRoutes);
 
 module.exports = router;

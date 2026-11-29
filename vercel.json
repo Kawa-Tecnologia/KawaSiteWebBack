@@ -13,6 +13,7 @@
             "dest": "/src/server.js"
         }
     ],
+    "buildCommand": "npm run migrate",
     "crons": [
         {
             "path": "/api/tasks/subscriptions",

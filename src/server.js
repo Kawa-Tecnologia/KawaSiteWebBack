@@ -40,15 +40,10 @@ app.use(
   })
 );
 const routes = require("./routes");
-const verifyToken = require("./middlewares/auth");
 const { configureSocket } = require("./socketConfig");
-const io = configureSocket(server);
+configureSocket(server);
 
 app.use("/api", routes);
-
-app.get("/recurso-protegido", verifyToken, (req, res) => {
-  res.json({ message: "Este é um recurso protegido", user: req.user });
-});
 
 
 server.listen(PORT, () => {
