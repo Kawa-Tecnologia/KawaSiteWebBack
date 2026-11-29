@@ -21,12 +21,14 @@ async function syncModels() {
     await sequelize.authenticate();
     console.log("Conexão com o banco de dados estabelecida com sucesso.");
 
-    const databaseExists = await sequelize.query(
-      `SELECT datname FROM pg_catalog.pg_database WHERE datname = 'developers';`
-    );
+    if (!process.env.VERCEL) {
+      const databaseExists = await sequelize.query(
+        `SELECT datname FROM pg_catalog.pg_database WHERE datname = 'developers';`
+      );
 
-    if (databaseExists[0].length === 0) {
-      await sequelize.query(`CREATE DATABASE developers;`);
+      if (databaseExists[0].length === 0) {
+        await sequelize.query(`CREATE DATABASE developers;`);
+      }
     }
 
     console.log("Banco pronto. Schema via migrations (npm run migrate).");

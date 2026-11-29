@@ -1,28 +1,10 @@
 {
-    "version": 2,
-    "builds": [
-        {
-            "src": "./src/server.js",
-            "use": "@vercel/node"
-        }
-
-    ],
-    "routes": [
-        {
-            "src": "/(.*)",
-            "dest": "/src/server.js"
-        }
-    ],
-    "buildCommand": "npm run migrate",
-    "crons": [
-        {
-            "path": "/api/tasks/subscriptions",
-            "schedule": "0 1 * * *"
-        },
-        {
-            "path": "/api/tasks/unattended-service",
-            "schedule": "0 19 * * *"
-        }
-
-    ]
+  "version": 2,
+  "buildCommand": "npm run migrate",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/api"
+    }
+  ]
 }

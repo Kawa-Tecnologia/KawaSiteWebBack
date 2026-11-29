@@ -45,8 +45,12 @@ configureSocket(server);
 
 app.use("/api", routes);
 
+require("./databases/postgres/initialize");
 
-server.listen(PORT, () => {
-  require("./databases/postgres/initialize");
-  console.log(`Servidor rodando na porta ${PORT}`);
-});
+if (!process.env.VERCEL) {
+  server.listen(PORT, () => {
+    console.log(`Servidor rodando na porta ${PORT}`);
+  });
+}
+
+module.exports = app;
