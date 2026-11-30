@@ -5,10 +5,10 @@ const sequelize = new Sequelize(
     ? {
         dialectModule: require("pg"),
         dialect: "postgres",
-        host: process.env.POSTGRES_HOST,
-        username: process.env.POSTGRES_USERNAME,
-        password: process.env.POSTGRES_PASSWORD,
-        database: process.env.POSTGRES_DATABASE,
+        host: process.env.DB_POSTGRES_HOST,
+        username: process.env.DB_POSTGRES_USERNAME,
+        password: process.env.DB_POSTGRES_PASSWORD,
+        database: process.env.DB_POSTGRES_DATABASE,
         dialectOptions: {
           ssl: {
             require: true, // Requer uma conexão SSL
@@ -19,9 +19,9 @@ const sequelize = new Sequelize(
     : {
         dialectModule: require("pg"),
         dialect: "postgres",
-        host: process.env.POSTGRES_HOST,
-        username: process.env.POSTGRES_USERNAME,
-        password: process.env.POSTGRES_PASSWORD,
+        host: process.env.DB_POSTGRES_HOST,
+        username: process.env.DB_POSTGRES_USERNAME,
+        password: process.env.DB_POSTGRES_PASSWORD,
       }
 );
 
