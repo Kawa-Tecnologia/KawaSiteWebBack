@@ -1,4 +1,5 @@
 {
   "framework": "express",
-  "installCommand": "npm install && npm run migrate"
+  "installCommand": "npm install && npm run migrate",
+  "buildCommand": "npm run build"
 }
