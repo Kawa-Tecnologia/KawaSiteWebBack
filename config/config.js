@@ -1,5 +1,15 @@
+require("dotenv").config();
+
+const isLocalHost = ["localhost", "127.0.0.1", "db"].includes(
+  process.env.POSTGRES_HOST
+);
+
 const base = {
-  use_env_variable: "POSTGRES_DATABASE_URL",
+  username: process.env.POSTGRES_USERNAME,
+  password: process.env.POSTGRES_PASSWORD,
+  database: process.env.POSTGRES_DATABASE,
+  host: process.env.POSTGRES_HOST,
+  port: 5432,
   dialect: "postgres",
   logging: false,
 };
@@ -7,6 +17,14 @@ const base = {
 module.exports = {
   development: {
     ...base,
+    dialectOptions: isLocalHost
+      ? {}
+      : {
+          ssl: {
+            require: true,
+            rejectUnauthorized: false,
+          },
+        },
   },
 
   test: {

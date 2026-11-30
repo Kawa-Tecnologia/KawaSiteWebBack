@@ -9,7 +9,10 @@ services:
       - .:/app
     environment:
       - NODE_ENV=development
-      - DATABASE_URL=postgres://default:12345@db:5432/developers
+      - POSTGRES_HOST=db
+      - POSTGRES_USERNAME=default
+      - POSTGRES_PASSWORD=12345
+      - POSTGRES_DATABASE=developers
     stdin_open: true
     depends_on:
       - db

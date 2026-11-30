@@ -1,37 +1,45 @@
 const { Sequelize } = require("sequelize");
 
 const isProduction = process.env.NODE_ENV === "production";
+const postgresHost = process.env.POSTGRES_HOST;
+const isLocalHost = ["localhost", "127.0.0.1", "db"].includes(postgresHost);
 
-const databaseUrl = isProduction
-  ? process.env.POSTGRES_DATABASE_URL_POOLED
-  : process.env.DATABASE_URL;
-
-if (!databaseUrl) {
+if (
+  !postgresHost ||
+  !process.env.POSTGRES_USERNAME ||
+  !process.env.POSTGRES_DATABASE
+) {
   throw new Error(
-    `Database URL não configurada para ${process.env.NODE_ENV}`
+    `Variáveis POSTGRES_* não configuradas para ${process.env.NODE_ENV}`
   );
 }
 
-const sequelize = new Sequelize(databaseUrl, {
-  dialect: "postgres",
-  dialectModule: require("pg"),
-  logging: false,
-
-  dialectOptions: isProduction
-    ? {
-        ssl: {
-          require: true,
-          rejectUnauthorized: false,
-        },
-      }
-    : {},
-
-  pool: {
-    max: 2,
-    min: 0,
-    acquire: 30000,
-    idle: 10000,
-  },
-});
+const sequelize = new Sequelize(
+  process.env.POSTGRES_DATABASE,
+  process.env.POSTGRES_USERNAME,
+  process.env.POSTGRES_PASSWORD,
+  {
+    host: postgresHost,
+    port: 5432,
+    dialect: "postgres",
+    dialectModule: require("pg"),
+    logging: false,
+    dialectOptions:
+      isProduction || !isLocalHost
+        ? {
+            ssl: {
+              require: true,
+              rejectUnauthorized: false,
+            },
+          }
+        : {},
+    pool: {
+      max: 2,
+      min: 0,
+      acquire: 30000,
+      idle: 10000,
+    },
+  }
+);
 
 module.exports = sequelize;
