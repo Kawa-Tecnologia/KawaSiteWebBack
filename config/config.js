@@ -1,16 +1,18 @@
-require("dotenv").config();
-
 const base = {
-  username: process.env.DB_POSTGRES_USERNAME,
-  password: process.env.DB_POSTGRES_PASSWORD,
-  database: process.env.DB_POSTGRES_DATABASE,
-  host: process.env.DB_POSTGRES_HOST,
+  use_env_variable: "POSTGRES_DATABASE_URL",
   dialect: "postgres",
+  logging: false,
 };
 
 module.exports = {
-  development: base,
-  test: base,
+  development: {
+    ...base,
+  },
+
+  test: {
+    ...base,
+  },
+
   production: {
     ...base,
     dialectOptions: {

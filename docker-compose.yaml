@@ -17,9 +17,9 @@ services:
     image: postgres:latest
     restart: always
     environment:
-     - DB_POSTGRES_PASSWORD=12345
-     - DB_POSTGRES_DATABASE=developers
-     - DB_POSTGRES_USERNAME=default
+     - POSTGRES_PASSWORD=12345
+     - POSTGRES_DATABASE=developers
+     - POSTGRES_USERNAME=default
 
 
     ports:
