@@ -1,5 +1,8 @@
 {
   "framework": "express",
   "installCommand": "npm install && npm run migrate",
-  "buildCommand": "npm run build"
+  "buildCommand": "npm run build",
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/api" }
+  ]
 }

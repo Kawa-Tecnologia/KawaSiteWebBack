@@ -10,7 +10,11 @@ const server = createServer(app);
 
 const PORT = process.env.PORT || 3001;
 app.use(helmet());
-app.use(express.json(), function (req, res, next) {
+app.get("/", (req, res) => {
+  res.status(200).json({ ok: true });
+});
+
+app.use(express.json({ limit: "1mb" }), function (req, res, next) {
   res.header("Allow", "OPTIONS, GET, POST");
   res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
   res.header("Access-Control-Allow-Origin", "*");
@@ -24,7 +28,7 @@ app.use(express.json(), function (req, res, next) {
 });
 
 app.use((req, res, next) => {
-  const maxLength = 1024;
+  const maxLength = 1024 * 1024;
   if (
     req.headers["content-length"] &&
     parseInt(req.headers["content-length"]) > maxLength
@@ -36,7 +40,12 @@ app.use((req, res, next) => {
 });
 app.use(
   cors({
-    origin: `${process.env.URL_FRONT}`,
+    origin: [
+      process.env.URL_FRONT,
+      "https://kawa-site-web-ten.vercel.app",
+      "https://www.kawatecnologia.com.br",
+      "http://localhost:3000",
+    ].filter(Boolean),
   })
 );
 const routes = require("./routes");
