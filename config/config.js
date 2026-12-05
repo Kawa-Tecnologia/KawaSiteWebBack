@@ -4,7 +4,14 @@ const isLocalHost = ["localhost", "127.0.0.1", "db"].includes(
   process.env.POSTGRES_HOST
 );
 
-const base = {
+const ssl = {
+  ssl: {
+    require: true,
+    rejectUnauthorized: false,
+  },
+};
+
+const splitVars = {
   username: process.env.POSTGRES_USERNAME,
   password: process.env.POSTGRES_PASSWORD,
   database: process.env.POSTGRES_DATABASE,
@@ -14,30 +21,29 @@ const base = {
   logging: false,
 };
 
+const productionUrlVar = process.env.POSTGRES_DATABASE_URL
+  ? "POSTGRES_DATABASE_URL"
+  : null;
+
 module.exports = {
   development: {
-    ...base,
-    dialectOptions: isLocalHost
-      ? {}
-      : {
-          ssl: {
-            require: true,
-            rejectUnauthorized: false,
-          },
-        },
+    ...splitVars,
+    dialectOptions: isLocalHost ? {} : ssl,
   },
 
   test: {
-    ...base,
+    ...splitVars,
   },
 
-  production: {
-    ...base,
-    dialectOptions: {
-      ssl: {
-        require: true,
-        rejectUnauthorized: false,
+  production: productionUrlVar
+    ? {
+        use_env_variable: productionUrlVar,
+        dialect: "postgres",
+        logging: false,
+        dialectOptions: ssl,
+      }
+    : {
+        ...splitVars,
+        dialectOptions: ssl,
       },
-    },
-  },
 };
