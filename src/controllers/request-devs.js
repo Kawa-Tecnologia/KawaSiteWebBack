@@ -18,6 +18,7 @@ const requestDevsCreateController = async (req, res) => {
       message: "Solicitação criada com sucesso",
     });
   } catch (error) {
+    console.error("POST /api/request-devs 400:", error.message, error);
     await createLogs("requestDevsCreateController", error);
 
     res.status(400).json({ message: error.message });

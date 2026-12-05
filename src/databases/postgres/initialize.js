@@ -40,4 +40,6 @@ async function syncModels() {
   }
 }
 
-syncModels();
+if (!process.env.VERCEL) {
+  syncModels();
+}

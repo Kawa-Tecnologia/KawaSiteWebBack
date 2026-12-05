@@ -17,6 +17,7 @@
     "node": "22.x"
   },
   "dependencies": {
+    "@vercel/functions": "^3.12.1",
     "@vercel/postgres": "^0.7.2",
     "axios": "^1.6.7",
     "axios-mock-adapter": "^1.22.0",
