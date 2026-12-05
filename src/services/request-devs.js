@@ -57,6 +57,39 @@ const requestDevsCreateService = async (body, ip) => {
   let html = fs.readFileSync(filePath, "utf8");
   html = html.replace("{{email}}", process.env.SUPORTE_EMAIL);
   await sendMail(body.email, subject, html);
+
+  const adminEmail =
+    process.env.ADMIN_EMAIL || "admin@kawatecnologia.com.br";
+  const adminTemplatePath = path.join(
+    __dirname,
+    "../assets/templates/request-devs-admin.html"
+  );
+  const escape = (value) =>
+    String(value ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  let adminHtml = fs.readFileSync(adminTemplatePath, "utf8");
+  adminHtml = adminHtml
+    .replace("{{id}}", escape(id))
+    .replace("{{name}}", escape(body.name))
+    .replace("{{email}}", escape(body.email))
+    .replace("{{phone}}", escape(body.phone))
+    .replace("{{type}}", escape(body.type))
+    .replace("{{value}}", escape(body.value))
+    .replace("{{term}}", escape(body.term))
+    .replace("{{local}}", escape(body.local))
+    .replace("{{cep}}", escape(body.cep || "-"))
+    .replace("{{description}}", escape(body.description).replace(/\n/g, "<br>"));
+  await sendMail(
+    adminEmail,
+    `[Kawa Solutions] Nova solicitação #${id} — ${body.name}`,
+    adminHtml,
+    [],
+    body.email
+  );
+
   await whatsAppService();
 
   return "ok";
